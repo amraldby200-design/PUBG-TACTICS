@@ -1,0 +1,98 @@
+
+/* =================================
+   PUBG TACTICS - GOLDEN EDITION
+   Main Design System
+================================= */
+
+:root {
+  --bg: #080a0b;
+  --surface: #111416;
+  --surface-light: #191d1f;
+  --gold: #d6ad55;
+  --gold-light: #f5d98a;
+  --text: #f5f5f5;
+  --muted: #a5a5a5;
+  --border: rgba(214, 173, 85, 0.22);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at top,
+      rgba(214, 173, 85, 0.10),
+      transparent 45%
+    ),
+    var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  direction: rtl;
+  text-align: right;
+  line-height: 1.7;
+}
+
+/* Main heading */
+
+h1 {
+  color: var(--gold-light);
+  font-size: clamp(32px, 7vw, 58px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-align: center;
+  margin-top: 100px;
+  text-shadow: 0 0 25px rgba(214, 173, 85, 0.25);
+}
+
+/* Description */
+
+p {
+  color: var(--muted);
+  font-size: 17px;
+  text-align: center;
+  margin-top: 18px;
+}
+
+/* Selection */
+
+::selection {
+  background: var(--gold);
+  color: #080a0b;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 10px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  h1 {
+    margin-top: 70px;
+  }
+
+  p {
+    font-size: 15px;
+    padding: 0 15px;
+  }
+}

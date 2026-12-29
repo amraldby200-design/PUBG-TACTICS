@@ -1,4 +1,3 @@
-
 /* =================================
    PUBG TACTICS - GOLDEN EDITION
    Authentication Manager

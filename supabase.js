@@ -1,32 +1,32 @@
 
 /* =================================
-   PUBG TACTICS
+   PUBG TACTICS - GOLDEN EDITION
    Supabase Connection
 ================================= */
 
 "use strict";
 
-// Supabase project configuration
 const SUPABASE_CONFIG = {
-  url: "YOUR_SUPABASE_PROJECT_URL",
-  anonKey: "YOUR_SUPABASE_PUBLISHABLE_KEY"
+  url: "https://uavqstdspqpzvxtegvkd.supabase.co",
+  anonKey: "sb_publishable_YIb22OUxY_4ZYOvKn4BNhQ_n4JdKQrN"
 };
 
-// Initialize Supabase client
 let supabaseClient = null;
 
 function initializeSupabase() {
-  if (!window.supabase) {
-    console.error("Supabase library is not loaded.");
-    return null;
+  if (supabaseClient) {
+    return supabaseClient;
+  }
+
+  if (!window.supabase?.createClient) {
+    throw new Error("Supabase library is not loaded.");
   }
 
   if (
-    SUPABASE_CONFIG.url.startsWith("YOUR_") ||
-    SUPABASE_CONFIG.anonKey.startsWith("YOUR_")
+    !SUPABASE_CONFIG.url ||
+    !SUPABASE_CONFIG.anonKey
   ) {
-    console.warn("Supabase configuration is not complete.");
-    return null;
+    throw new Error("Supabase configuration is missing.");
   }
 
   supabaseClient = window.supabase.createClient(
@@ -34,12 +34,19 @@ function initializeSupabase() {
     SUPABASE_CONFIG.anonKey
   );
 
-  console.log("Supabase client initialized.");
+  console.log("PUBG TACTICS: Supabase connected.");
 
   return supabaseClient;
 }
 
 window.PUBG_SUPABASE = {
   initialize: initializeSupabase,
-  getClient: () => supabaseClient
+
+  getClient() {
+    if (!supabaseClient) {
+      throw new Error("Supabase has not been initialized.");
+    }
+
+    return supabaseClient;
+  }
 };

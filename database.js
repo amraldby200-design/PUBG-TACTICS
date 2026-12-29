@@ -9,11 +9,17 @@
 window.PUBG_DATABASE = {
 
   async getClient() {
+    if (!window.PUBG_SUPABASE) {
+      throw new Error("Supabase is not initialized.");
+    }
+
     return window.PUBG_SUPABASE.getClient();
   },
 
   async getProfile(userId) {
-    if (!userId) throw new Error("User ID is required.");
+    if (!userId) {
+      throw new Error("User ID is required.");
+    }
 
     const supabase = await this.getClient();
 
@@ -31,23 +37,37 @@ window.PUBG_DATABASE = {
   async getMyProfile() {
     const supabase = await this.getClient();
 
-    const { data: { user }, error: userError } =
-      await supabase.auth.getUser();
+    const {
+      data: { user },
+      error
+    } = await supabase.auth.getUser();
 
-    if (userError) throw userError;
-    if (!user) throw new Error("Please sign in first.");
+    if (error) throw error;
+
+    if (!user) {
+      throw new Error("Please sign in first.");
+    }
 
     return this.getProfile(user.id);
   },
 
   async updateProfile(updates) {
+    if (!updates || typeof updates !== "object" || Array.isArray(updates)) {
+      throw new Error("Invalid profile updates.");
+    }
+
     const supabase = await this.getClient();
 
-    const { data: { user }, error: userError } =
-      await supabase.auth.getUser();
+    const {
+      data: { user },
+      error: userError
+    } = await supabase.auth.getUser();
 
     if (userError) throw userError;
-    if (!user) throw new Error("Please sign in first.");
+
+    if (!user) {
+      throw new Error("Please sign in first.");
+    }
 
     const allowedFields = [
       "display_name",
@@ -59,7 +79,7 @@ window.PUBG_DATABASE = {
     const safeUpdates = {};
 
     for (const field of allowedFields) {
-      if (Object.hasOwn(updates, field)) {
+      if (Object.prototype.hasOwnProperty.call(updates, field)) {
         safeUpdates[field] = updates[field];
       }
     }
@@ -96,26 +116,35 @@ window.PUBG_DATABASE = {
 
     if (error) throw error;
 
-    return data;
+    return data || [];
   },
 
   async createPost(content) {
-    const supabase = await this.getClient();
-
-    const { data: { user }, error: userError } =
-      await supabase.auth.getUser();
-
-    if (userError) throw userError;
-    if (!user) throw new Error("Please sign in first.");
-
-    if (typeof content !== "string" || !content.trim()) {
-      throw new Error("Post content cannot be empty.");
+    if (typeof content !== "string") {
+      throw new Error("Invalid post content.");
     }
 
     const cleanContent = content.trim();
 
+    if (!cleanContent) {
+      throw new Error("Post content cannot be empty.");
+    }
+
     if (cleanContent.length > 2000) {
       throw new Error("Post is too long.");
+    }
+
+    const supabase = await this.getClient();
+
+    const {
+      data: { user },
+      error: userError
+    } = await supabase.auth.getUser();
+
+    if (userError) throw userError;
+
+    if (!user) {
+      throw new Error("Please sign in first.");
     }
 
     const { data, error } = await supabase

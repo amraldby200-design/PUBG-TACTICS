@@ -1,18 +1,17 @@
-
 /* =================================
    PUBG TACTICS - GOLDEN EDITION
-   Main Design System
+   Social Platform Design
 ================================= */
 
 :root {
-  --bg: #080a0b;
-  --surface: #111416;
-  --surface-light: #191d1f;
+  --bg: #080808;
+  --surface: #111111;
+  --surface-light: #191919;
   --gold: #d6ad55;
   --gold-light: #f5d98a;
   --text: #f5f5f5;
-  --muted: #a5a5a5;
-  --border: rgba(214, 173, 85, 0.22);
+  --muted: #999999;
+  --border: rgba(214,173,85,.22);
 }
 
 * {
@@ -21,58 +20,288 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   min-height: 100vh;
-  background:
-    radial-gradient(
-      circle at top,
-      rgba(214, 173, 85, 0.10),
-      transparent 45%
-    ),
-    var(--bg);
+  background: var(--bg);
   color: var(--text);
   font-family: Arial, sans-serif;
-  direction: rtl;
-  text-align: right;
   line-height: 1.7;
 }
 
-/* Main heading */
+button, textarea {
+  font: inherit;
+}
 
-h1 {
-  color: var(--gold-light);
-  font-size: clamp(32px, 7vw, 58px);
+button {
+  cursor: pointer;
+}
+
+.app {
+  width: 100%;
+  max-width: 1450px;
+  min-height: 100vh;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 650px) 280px;
+  justify-content: center;
+}
+
+/* Sidebar */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 25px 18px;
+  border-left: 1px solid var(--border);
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 23px;
+  text-align: center;
+  margin: 10px 0 35px;
   font-weight: 900;
+}
+
+.logo span {
+  color: white;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.sidebar nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 12px 15px;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: .2s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  color: var(--gold-light);
+  background: rgba(214,173,85,.12);
+}
+
+.post-button,
+.composer-footer button {
+  width: 100%;
+  background: linear-gradient(135deg,var(--gold-light),var(--gold));
+  color: #111;
+  border: none;
+  border-radius: 30px;
+  padding: 12px;
+  font-weight: bold;
+  margin-top: 25px;
+  transition: .2s;
+}
+
+.post-button:hover,
+.composer-footer button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+/* Main feed */
+
+.feed {
+  min-width: 0;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(8,8,8,.94);
+  backdrop-filter: blur(12px);
+  padding: 17px 22px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar h2 {
+  color: var(--gold-light);
+  font-size: 20px;
+}
+
+.topbar span {
+  color: var(--gold);
+  font-size: 11px;
   letter-spacing: 1px;
-  text-align: center;
-  margin-top: 100px;
-  text-shadow: 0 0 25px rgba(214, 173, 85, 0.25);
 }
 
-/* Description */
+/* Composer */
 
-p {
+.composer {
+  padding: 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.composer h3 {
+  font-size: 16px;
+  color: var(--gold-light);
+  margin-bottom: 15px;
+}
+
+.composer textarea {
+  width: 100%;
+  min-height: 100px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: white;
+  padding: 14px;
+  outline: none;
+}
+
+.composer textarea:focus {
+  border-color: var(--gold);
+}
+
+.composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 12px;
+}
+
+.composer-footer span {
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.composer-footer button {
+  width: auto;
+  min-width: 100px;
+  margin: 0;
+  padding: 9px 22px;
+}
+
+/* Posts */
+
+.post {
+  padding: 22px;
+  border-bottom: 1px solid var(--border);
+  transition: background .2s;
+}
+
+.post:hover {
+  background: rgba(255,255,255,.015);
+}
+
+.post-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,var(--gold-light),#72501b);
+  color: #111;
+  font-weight: 900;
+}
+
+.post-user strong {
+  display: block;
+  color: var(--gold-light);
+}
+
+.post-user small {
   color: var(--muted);
-  font-size: 17px;
-  text-align: center;
-  margin-top: 18px;
+  font-size: 12px;
 }
 
-/* Selection */
+.post > p {
+  text-align: right;
+  color: var(--text);
+  font-size: 15px;
+  margin: 12px 0 20px;
+}
 
-::selection {
-  background: var(--gold);
-  color: #080a0b;
+.post-actions {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.post-actions button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 7px;
+  transition: .2s;
+}
+
+.post-actions button:hover {
+  color: var(--gold);
+}
+
+.empty-posts {
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.empty-posts h3 {
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.empty-posts p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Right panel */
+
+.right-panel {
+  padding: 20px 15px;
+}
+
+.panel-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.panel-card h3 {
+  color: var(--gold);
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.panel-card p {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: right;
+  margin: 8px 0;
 }
 
 /* Scrollbar */
 
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 
 ::-webkit-scrollbar-track {
@@ -80,19 +309,48 @@ p {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--gold);
+  background: #80652f;
   border-radius: 10px;
+}
+
+/* Tablet */
+
+@media (max-width: 1050px) {
+  .app {
+    grid-template-columns: 220px minmax(0,650px);
+  }
+
+  .right-panel {
+    display: none;
+  }
 }
 
 /* Mobile */
 
-@media (max-width: 600px) {
-  h1 {
-    margin-top: 70px;
+@media (max-width: 650px) {
+  .app {
+    display: block;
   }
 
-  p {
-    font-size: 15px;
-    padding: 0 15px;
+  .sidebar {
+    display: none;
+  }
+
+  .feed {
+    border: none;
+    width: 100%;
+  }
+
+  .topbar {
+    padding: 13px 16px;
+  }
+
+  .composer,
+  .post {
+    padding: 17px;
+  }
+
+  .post-actions {
+    font-size: 12px;
   }
 }

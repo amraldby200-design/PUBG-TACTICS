@@ -18,13 +18,26 @@ window.PUBG_AUTH = {
   async signUp(email, password, username) {
     const supabase = await this.getClient();
 
-    if (!email || !password || !username) {
+    if (
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      typeof username !== "string"
+    ) {
+      throw new Error("Invalid registration information.");
+    }
+
+    const cleanEmail = email.trim().toLowerCase();
+    const cleanUsername = username.trim().toLowerCase();
+
+    if (!cleanEmail || !password || !cleanUsername) {
       throw new Error("All fields are required.");
     }
 
-    username = username.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      throw new Error("Invalid email address.");
+    }
 
-    if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+    if (!/^[a-z0-9_]{3,20}$/.test(cleanUsername)) {
       throw new Error("Username must be 3-20 characters.");
     }
 
@@ -33,12 +46,12 @@ window.PUBG_AUTH = {
     }
 
     const { data, error } = await supabase.auth.signUp({
-      email,
+      email: cleanEmail,
       password,
       options: {
         data: {
-          username,
-          display_name: username
+          username: cleanUsername,
+          display_name: cleanUsername
         }
       }
     });
@@ -51,9 +64,18 @@ window.PUBG_AUTH = {
   async signIn(email, password) {
     const supabase = await this.getClient();
 
+    if (
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !email.trim() ||
+      !password
+    ) {
+      throw new Error("Email and password are required.");
+    }
+
     const { data, error } =
       await supabase.auth.signInWithPassword({
-        email,
+        email: email.trim().toLowerCase(),
         password
       });
 
@@ -79,7 +101,7 @@ window.PUBG_AUTH = {
 
     if (error) throw error;
 
-    return data.user;
+    return data.user || null;
   },
 
   async getSession() {
@@ -89,12 +111,13 @@ window.PUBG_AUTH = {
 
     if (error) throw error;
 
-    return data.session;
+    return data.session || null;
   },
 
   async isLoggedIn() {
-    const session = await this.getSession();
-    return Boolean(session);
+    const user = await this.getUser();
+
+    return Boolean(user);
   }
 
 };

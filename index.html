@@ -1,137 +1,215 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-
-  <meta name="description" content="PUBG TACTICS GOLDEN EDITION - منصة اجتماعية عالمية للاعبي PUBG Mobile.">
-
-  <meta name="application-name" content="PUBG TACTICS">
-  <meta name="author" content="PUBG TACTICS">
-
-  <title>PUBG TACTICS | GOLDEN EDITION</title>
-
-  <link rel="icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PUBG TACTICS – GOLDEN EDITION</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
+<body class="dark-theme">
 
-<body>
+  <!-- الشريط العلوي للهاتف -->
+  <header class="mobile-header">
+    <button id="mobile-menu-btn" class="icon-btn" aria-label="Menu">☰</button>
+    <div class="brand-logo">
+      <span class="gold-text">PUBG</span> TACTICS
+    </div>
+    <button id="lang-toggle-mobile" class="lang-pill">EN</button>
+  </header>
 
-  <div class="app">
+  <div class="app-layout">
+    <!-- القائمة الجانبية (يمين في العربية، يسار في الإنجليزية) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">
+          <span class="gold-badge">★</span>
+          <div>
+            <h1>PUBG TACTICS</h1>
+            <small class="gold-text">GOLDEN EDITION</small>
+          </div>
+        </div>
+      </div>
 
-    <aside class="sidebar">
-
-      <h1 class="logo">PUBG <span>TACTICS</span></h1>
-
-      <nav aria-label="القائمة الرئيسية">
-        <a href="#" class="active">⌂ الرئيسية</a>
-        <a href="#explore">⌕ استكشاف</a>
-        <a href="#notifications">♧ الإشعارات</a>
-        <a href="#messages">✉ الرسائل</a>
-        <a href="#profile">♙ الملف الشخصي</a>
-        <a href="#sensitivity">🎯 أكواد الحساسية</a>
-        <a href="#tournaments">♛ البطولات</a>
-        <a href="#settings">⚙ الإعدادات</a>
+      <nav class="main-nav">
+        <button class="nav-item active" data-section="home">🏠 <span data-i18n="nav_home">الرئيسية</span></button>
+        <button class="nav-item" data-section="explore">🔍 <span data-i18n="nav_explore">الاستكشاف</span></button>
+        <button class="nav-item" data-section="videos">▶️ <span data-i18n="nav_videos">فيديوهات YouTube</span></button>
+        <button class="nav-item" data-section="sensitivity">🎯 <span data-i18n="nav_sensitivity">أكواد الحساسية</span></button>
+        <button class="nav-item" data-section="tournaments">🏆 <span data-i18n="nav_tournaments">البطولات</span></button>
+        <button class="nav-item" data-section="teams">🛡️ <span data-i18n="nav_teams">الفرق</span></button>
+        <button class="nav-item" data-section="messages">💬 <span data-i18n="nav_messages">الرسائل</span></button>
+        <button class="nav-item" data-section="notifications">🔔 <span data-i18n="nav_notifications">الإشعارات</span></button>
+        <button class="nav-item" data-section="ai">🤖 <span data-i18n="nav_ai">المساعد الذكي</span></button>
+        <button class="nav-item" data-section="vip">👑 <span data-i18n="nav_vip">VIP والعملات</span></button>
+        <button class="nav-item" data-section="profile">👤 <span data-i18n="nav_profile">الملف الشخصي</span></button>
+        <button class="nav-item admin-only hidden" data-section="admin">⚙️ <span data-i18n="nav_admin">لوحة الإدارة</span></button>
       </nav>
 
-      <button
-        class="post-button"
-        type="button"
-        onclick="document.getElementById('post-content').focus()"
-      >
-        + نشر منشور
-      </button>
-
+      <div class="sidebar-footer">
+        <button id="lang-toggle-btn" class="btn-outline full-width">English / العربية</button>
+        <div id="auth-sidebar-box" class="auth-box">
+          <button id="open-auth-btn" class="btn-gold full-width" data-i18n="btn_login">تسجيل الدخول</button>
+        </div>
+      </div>
     </aside>
 
-    <main class="feed">
-
-      <header class="topbar">
-        <h2>الرئيسية</h2>
-        <span>GOLDEN EDITION</span>
-      </header>
-
-      <section class="composer">
-
-        <h3>ماذا يحدث في ساحة المعركة؟</h3>
-
-        <textarea
-          id="post-content"
-          maxlength="2000"
-          placeholder="شارك أفكارك مع مجتمع PUBG TACTICS..."
-          aria-label="محتوى المنشور"
-        ></textarea>
-
-        <div class="composer-footer">
-          <span>🎮 مجتمع اللاعبين</span>
-
-          <button id="publish-post" type="button">
-            نشر
-          </button>
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+      <!-- قسم الرئيسية -->
+      <section id="section-home" class="page-section active">
+        <div class="section-header">
+          <h2 data-i18n="home_title">موجز المنشورات</h2>
+          <div class="feed-tabs">
+            <button class="tab-btn active" data-feed="latest" data-i18n="tab_latest">الأحدث</button>
+            <button class="tab-btn" data-feed="trending" data-i18n="tab_trending">الرائج</button>
+            <button class="tab-btn" data-feed="following" data-i18n="tab_following">أتابعهم</button>
+          </div>
         </div>
 
-      </section>
-
-      <section
-        class="posts"
-        id="posts-container"
-        aria-live="polite"
-        aria-label="المنشورات"
-      >
-
-        <div class="empty-posts">
-          <h3>PUBG TACTICS</h3>
-          <p>أهلاً بك في مجتمع اللاعبين.</p>
+        <!-- صندوق نشر منشور جديد -->
+        <div class="composer-card" id="post-composer">
+          <textarea id="post-input" rows="3" placeholder="شارك تكتيكاتك، لقطاتك، أو استفساراتك مع لاعبي PUBG Mobile..."></textarea>
+          <div class="composer-actions">
+            <div class="media-triggers">
+              <button class="icon-btn" title="إضافة صورة" id="attach-img-btn">🖼️</button>
+              <button class="icon-btn" title="إضافة فيديو" id="attach-vid-btn">🎥</button>
+            </div>
+            <button id="publish-post-btn" class="btn-gold" data-i18n="btn_publish">نشر</button>
+          </div>
+          <p class="hint-text" id="composer-auth-hint">يرجى تسجيل الدخول لإنشاء منشور جديد.</p>
         </div>
 
+        <!-- قائمة المنشورات (سيتم تعبئتها من Supabase) -->
+        <div id="posts-feed" class="feed-container">
+          <div class="state-box">جاري انتظار الربط بقاعدة البيانات...</div>
+        </div>
       </section>
 
+      <!-- باقي الأقسام (جاهزة لاستقبال المحتوى الديناميكي) -->
+      <section id="section-explore" class="page-section">
+        <div class="section-header">
+          <h2 data-i18n="nav_explore">الاستكشاف والبحث</h2>
+        </div>
+        <div class="search-bar-box">
+          <input type="text" id="global-search-input" placeholder="ابحث عن لاعبين، منشورات، فيديوهات، أو أكواد حساسية..." />
+          <button class="btn-gold" id="global-search-btn">بحث</button>
+        </div>
+        <div id="explore-results" class="feed-container">
+          <div class="state-box">اكتب كلمة للبحث في المنصة.</div>
+        </div>
+      </section>
+
+      <section id="section-videos" class="page-section">
+        <div class="section-header">
+          <h2 data-i18n="nav_videos">فيديوهات YouTube</h2>
+          <button class="btn-gold" id="add-yt-video-btn">+ إضافة رابط YouTube</button>
+        </div>
+        <div class="filter-chips">
+          <button class="chip active">الكل</button>
+          <button class="chip">احتراف PUBG</button>
+          <button class="chip">شروحات</button>
+          <button class="chip">نصائح وحيل</button>
+          <button class="chip">بطولات</button>
+          <button class="chip">لقطات احترافية</button>
+          <button class="chip">تحديثات اللعبة</button>
+          <button class="chip">أخبار PUBG Mobile</button>
+        </div>
+        <div id="videos-grid" class="cards-grid">
+          <div class="state-box">سيتم عرض فيديوهات YouTube الرسمية هنا بعد الربط بـ Supabase.</div>
+        </div>
+      </section>
+
+      <section id="section-sensitivity" class="page-section">
+        <div class="section-header">
+          <h2 data-i18n="nav_sensitivity">أكواد الحساسية</h2>
+          <button class="btn-gold" id="add-sens-btn">+ إضافة كود</button>
+        </div>
+        <div class="feed-tabs">
+          <button class="tab-btn active" data-sens="free">أكواد مجانية</button>
+          <button class="tab-btn" data-sens="vip">أكواد VIP 👑</button>
+        </div>
+        <div id="sensitivity-grid" class="cards-grid">
+          <div class="state-box">الأكواد المحمية لا تُجلب من الخادم إلا بعد التحقق من الرصيد أو اشتراك VIP.</div>
+        </div>
+      </section>
+
+      <section id="section-tournaments" class="page-section">
+        <div class="section-header"><h2>البطولات</h2></div>
+        <div id="tournaments-list" class="state-box">سيتم ربط البطولات وجداول الترتيب في المرحلة الرابعة.</div>
+      </section>
+
+      <section id="section-teams" class="page-section">
+        <div class="section-header">
+          <h2>الفرق</h2>
+          <button class="btn-gold" id="create-team-btn">+ إنشاء فريق</button>
+        </div>
+        <div id="teams-list" class="state-box">سيتم عرض الفرق وطلبات الانضمام هنا.</div>
+      </section>
+
+      <section id="section-messages" class="page-section">
+        <div class="section-header"><h2>الرسائل الخاصة</h2></div>
+        <div id="messages-container" class="state-box">سيتم ربط المحادثات الفورية عبر Supabase Realtime.</div>
+      </section>
+
+      <section id="section-notifications" class="page-section">
+        <div class="section-header"><h2>الإشعارات</h2></div>
+        <div id="notifications-list" class="state-box">لا توجد إشعارات حالياً.</div>
+      </section>
+
+      <section id="section-ai" class="page-section">
+        <div class="section-header"><h2>المساعد الذكي لـ PUBG Mobile</h2></div>
+        <div class="state-box">واجهة محادثة ذكية لإعدادات الحساسية والنصائح التكتيكية.</div>
+      </section>
+
+      <section id="section-vip" class="page-section">
+        <div class="section-header"><h2>عضوية VIP والعملات</h2></div>
+        <div class="vip-summary-grid">
+          <div class="info-card">
+            <span class="gold-text">رصيد العملات</span>
+            <h3 id="user-coins-balance">--</h3>
+          </div>
+          <div class="info-card">
+            <span class="gold-text">حالة VIP</span>
+            <h3 id="user-vip-status">غير مفعل</h3>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-profile" class="page-section">
+        <div class="section-header"><h2>الملف الشخصي</h2></div>
+        <div id="profile-container" class="state-box">سجّل الدخول لعرض ملفك الشخصي.</div>
+      </section>
+
+      <section id="section-admin" class="page-section">
+        <div class="section-header"><h2>لوحة الإدارة</h2></div>
+        <div id="admin-container" class="state-box">مخصصة للمشرفين والمدير الأعلى فقط (التحقق يتم عبر الخادم).</div>
+      </section>
     </main>
 
+    <!-- الشريط الجانبي الإضافي (إحصائيات وترند) -->
     <aside class="right-panel">
-
       <div class="panel-card">
-        <h3>عن المنصة</h3>
-        <p>PUBG TACTICS</p>
-        <p>مجتمع عالمي للاعبي PUBG Mobile.</p>
+        <h3 class="gold-text" data-i18n="trending_title">الأكثر تداولاً</h3>
+        <div class="trend-item">لا توجد بيانات رائجة حالياً.</div>
       </div>
-
       <div class="panel-card">
-        <h3>أقسام المنصة</h3>
-        <p>🎯 الحساسية</p>
-        <p>👥 الفرق</p>
-        <p>🏆 البطولات</p>
-        <p>👑 VIP</p>
+        <h3 class="gold-text">نظام المكافآت</h3>
+        <p class="muted-text">5 عملات مجانية لكل حساب جديد (مرة واحدة)، وفتح كود VIP مقابل عملة واحدة.</p>
       </div>
-
     </aside>
-
   </div>
 
-  <!-- Supabase -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- نافذة الإشعارات السريعة (Toast) -->
+  <div id="toast" class="toast hidden"></div>
 
-  <!-- إعدادات المنصة -->
+  <!-- تحميل Supabase SDK v2 ثم ملفات المشروع -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script src="supabase.js"></script>
-
-  <!-- وظائف المنصة -->
   <script src="auth.js"></script>
-  <script src="database.js"></script>
-  <script src="posts.js"></script>
-  <script src="comments.js"></script>
-  <script src="likes.js"></script>
-  <script src="cloudinary.js"></script>
-
-  <!-- التطبيق الرئيسي -->
   <script src="app.js"></script>
-
-  <!-- تهيئة الاتصال -->
-  <script>
-    window.PUBG_SUPABASE.initialize();
-  </script>
-
 </body>
 </html>

@@ -1,16 +1,22 @@
 
- // PUBG TACTICS - Posts Manager
+"use strict";
 
 window.PUBG_POSTS = {
   async getClient() {
     if (!window.PUBG_SUPABASE) {
-      throw new Error("Supabase is not initialized");
+      throw new Error("Supabase is not initialized.");
     }
+
     return window.PUBG_SUPABASE.getClient();
   },
 
   async getFeed(limit = 20) {
     const supabase = await this.getClient();
+
+    const safeLimit = Math.min(
+      Math.max(Number(limit) || 20, 1),
+      50
+    );
 
     const { data, error } = await supabase
       .from("posts")
@@ -23,50 +29,72 @@ window.PUBG_POSTS = {
         )
       `)
       .order("created_at", { ascending: false })
-      .limit(limit);
+      .limit(safeLimit);
 
     if (error) throw error;
-    return data;
+
+    return data || [];
   },
 
   async create(content) {
     const supabase = await this.getClient();
 
-    const { data: { user }, error: userError } =
-      await supabase.auth.getUser();
+    const {
+      data: { user },
+      error: userError
+    } = await supabase.auth.getUser();
 
     if (userError) throw userError;
-    if (!user) throw new Error("Please sign in first");
 
-    if (!content || !content.trim()) {
-      throw new Error("Post cannot be empty");
+    if (!user) {
+      throw new Error("Please sign in first.");
     }
 
-    if (content.length > 2000) {
-      throw new Error("Post is too long");
+    if (typeof content !== "string") {
+      throw new Error("Invalid post content.");
+    }
+
+    const cleanContent = content.trim();
+
+    if (!cleanContent) {
+      throw new Error("Post content cannot be empty.");
+    }
+
+    if (cleanContent.length > 2000) {
+      throw new Error("Post is too long.");
     }
 
     const { data, error } = await supabase
       .from("posts")
       .insert({
         user_id: user.id,
-        content: content.trim()
+        content: cleanContent
       })
       .select()
       .single();
 
     if (error) throw error;
+
     return data;
   },
 
   async delete(postId) {
+    if (!postId) {
+      throw new Error("Post ID is required.");
+    }
+
     const supabase = await this.getClient();
 
-    const { data: { user }, error: userError } =
-      await supabase.auth.getUser();
+    const {
+      data: { user },
+      error: userError
+    } = await supabase.auth.getUser();
 
     if (userError) throw userError;
-    if (!user) throw new Error("Please sign in first");
+
+    if (!user) {
+      throw new Error("Please sign in first.");
+    }
 
     const { error } = await supabase
       .from("posts")
@@ -75,6 +103,7 @@ window.PUBG_POSTS = {
       .eq("user_id", user.id);
 
     if (error) throw error;
+
     return true;
   }
 };

@@ -1,171 +1,111 @@
+document.addEventListener('DOMContentLoaded', () => {
+  const navItems = document.querySelectorAll('.nav-item');
+  const sections = document.querySelectorAll('.page-section');
+  const sidebar = document.getElementById('sidebar');
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const langToggleBtn = document.getElementById('lang-toggle-btn');
+  const langToggleMobile = document.getElementById('lang-toggle-mobile');
+  const toastEl = document.getElementById('toast');
 
-/* =================================
-   PUBG TACTICS - GOLDEN EDITION
-   Main Application
-================================= */
-
-"use strict";
-
-const APP_CONFIG = {
-  name: "PUBG TACTICS",
-  version: "1.0.0",
-  edition: "GOLDEN EDITION",
-  defaultLanguage: "ar"
-};
-
-const App = {
-  language: APP_CONFIG.defaultLanguage,
-
-  async init() {
-    this.setLanguage(this.language);
-    this.updateYear();
-    this.setupPublishButton();
-
-    try {
-      await this.loadPosts();
-      console.log("PUBG TACTICS initialized successfully.");
-    } catch (error) {
-      console.error("Application initialization failed:", error);
+  const dict = {
+    ar: {
+      dir: 'rtl',
+      nav_home: 'الرئيسية',
+      nav_explore: 'الاستكشاف',
+      nav_videos: 'فيديوهات YouTube',
+      nav_sensitivity: 'أكواد الحساسية',
+      nav_tournaments: 'البطولات',
+      nav_teams: 'الفرق',
+      nav_messages: 'الرسائل',
+      nav_notifications: 'الإشعارات',
+      nav_ai: 'المساعد الذكي',
+      nav_vip: 'VIP والعملات',
+      nav_profile: 'الملف الشخصي',
+      nav_admin: 'لوحة الإدارة',
+      btn_login: 'تسجيل الدخول',
+      btn_publish: 'نشر',
+      home_title: 'موجز المنشورات',
+      tab_latest: 'الأحدث',
+      tab_trending: 'الرائج',
+      tab_following: 'أتابعهم',
+      trending_title: 'الأكثر تداولاً',
+      toggle_label: 'EN'
+    },
+    en: {
+      dir: 'ltr',
+      nav_home: 'Home',
+      nav_explore: 'Explore',
+      nav_videos: 'YouTube Videos',
+      nav_sensitivity: 'Sensitivity Codes',
+      nav_tournaments: 'Tournaments',
+      nav_teams: 'Teams',
+      nav_messages: 'Messages',
+      nav_notifications: 'Notifications',
+      nav_ai: 'AI Assistant',
+      nav_vip: 'VIP & Coins',
+      nav_profile: 'Profile',
+      nav_admin: 'Admin Panel',
+      btn_login: 'Sign In',
+      btn_publish: 'Post',
+      home_title: 'Feed',
+      tab_latest: 'Latest',
+      tab_trending: 'Trending',
+      tab_following: 'Following',
+      trending_title: 'Trending',
+      toggle_label: 'AR'
     }
-  },
+  };
 
-  setLanguage(language) {
-    if (!["ar", "en"].includes(language)) return;
+  let currentLang = localStorage.getItem('pt_lang') || 'ar';
 
-    this.language = language;
+  function applyLanguage(lang) {
+    const t = dict[lang] || dict.ar;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = t.dir;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key]) el.textContent = t[key];
+    });
+    if (langToggleMobile) langToggleMobile.textContent = t.toggle_label;
+    localStorage.setItem('pt_lang', lang);
+  }
 
-    document.documentElement.lang = language;
-    document.documentElement.dir =
-      language === "ar" ? "rtl" : "ltr";
-  },
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.remove('hidden');
+    setTimeout(() => toastEl.classList.add('hidden'), 3000);
+  }
 
-  updateYear() {
-    const element = document.getElementById("current-year");
+  // التنقل بين الأقسام
+  navItems.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-section');
+      navItems.forEach((i) => i.classList.remove('active'));
+      btn.classList.add('active');
+      sections.forEach((sec) => {
+        sec.classList.toggle('active', sec.id === `section-${target}`);
+      });
+      sidebar.classList.remove('open');
+    });
+  });
 
-    if (element) {
-      element.textContent = new Date().getFullYear();
-    }
-  },
-
-  async loadPosts() {
-    const container = document.getElementById("posts-container");
-
-    if (!container || !window.PUBG_POSTS) return;
-
-    container.textContent = "جاري تحميل المنشورات...";
-
-    try {
-      const posts = await window.PUBG_POSTS.getFeed(20);
-
-      container.replaceChildren();
-
-      if (!posts.length) {
-        container.textContent = "لا توجد منشورات حتى الآن.";
-        return;
-      }
-
-      for (const post of posts) {
-        const article = document.createElement("article");
-        article.className = "post";
-
-        const author = document.createElement("strong");
-        author.textContent =
-          post.profiles?.display_name ||
-          post.profiles?.username ||
-          "لاعب";
-
-        const content = document.createElement("p");
-        content.textContent = post.content || "";
-
-        const actions = document.createElement("div");
-        actions.className = "post-actions";
-
-        const likeButton = document.createElement("button");
-        likeButton.type = "button";
-        likeButton.textContent = "♡ إعجاب";
-
-        try {
-          const [count, liked] = await Promise.all([
-            window.PUBG_LIKES.getCount(post.id),
-            window.PUBG_LIKES.isLiked(post.id)
-          ]);
-
-          likeButton.textContent =
-            `${liked ? "♥" : "♡"} إعجاب (${count})`;
-        } catch (error) {
-          console.error("Like status error:", error);
-        }
-
-        likeButton.addEventListener("click", async () => {
-          likeButton.disabled = true;
-
-          try {
-            const result =
-              await window.PUBG_LIKES.toggle(post.id);
-
-            const count =
-              await window.PUBG_LIKES.getCount(post.id);
-
-            likeButton.textContent =
-              `${result.liked ? "♥" : "♡"} إعجاب (${count})`;
-
-          } catch (error) {
-            console.error("Like error:", error);
-            alert("تعذر تنفيذ الإعجاب. تأكد من تسجيل الدخول.");
-          } finally {
-            likeButton.disabled = false;
-          }
-        });
-
-        actions.appendChild(likeButton);
-
-        article.append(author, content, actions);
-        container.appendChild(article);
-      }
-
-    } catch (error) {
-      console.error("Posts loading error:", error);
-      container.textContent = "تعذر تحميل المنشورات.";
-    }
-  },
-
-  setupPublishButton() {
-    const button = document.getElementById("publish-post");
-    const input = document.getElementById("post-content");
-
-    if (!button || !input || button.dataset.initialized) return;
-
-    button.dataset.initialized = "true";
-
-    button.addEventListener("click", async () => {
-      const content = input.value.trim();
-
-      if (!content) {
-        alert("اكتب محتوى المنشور أولاً.");
-        return;
-      }
-
-      button.disabled = true;
-
-      try {
-        await window.PUBG_POSTS.create(content);
-
-        input.value = "";
-
-        await this.loadPosts();
-
-      } catch (error) {
-        console.error("Publish error:", error);
-        alert("تعذر نشر المنشور. تأكد من تسجيل الدخول.");
-      } finally {
-        button.disabled = false;
-      }
+  // قائمة الهاتف
+  if (mobileMenuBtn) {
+    mobileMenuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
     });
   }
-};
 
-document.addEventListener("DOMContentLoaded", () => {
-  App.init();
+  // تبديل اللغة
+  [langToggleBtn, langToggleMobile].forEach((btn) => {
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      applyLanguage(currentLang);
+      showToast(currentLang === 'ar' ? 'تم التبديل إلى العربية' : 'Switched to English');
+    });
+  });
+
+  // تشغيل اللغة المحفوظة
+  applyLanguage(currentLang);
 });
-
-window.PUBG_TACTICS = App;

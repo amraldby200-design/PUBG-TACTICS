@@ -5,9 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080808">
-  <meta name="description" content="PUBG TACTICS - منصة مجتمع PUBG Mobile العالمية">
+
+  <meta name="description" content="PUBG TACTICS GOLDEN EDITION - منصة اجتماعية عالمية للاعبي PUBG Mobile.">
+
+  <meta name="application-name" content="PUBG TACTICS">
+  <meta name="author" content="PUBG TACTICS">
+
   <title>PUBG TACTICS | GOLDEN EDITION</title>
 
+  <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -15,27 +21,31 @@
 
   <div class="app">
 
-    <!-- القائمة الجانبية -->
     <aside class="sidebar">
 
       <h1 class="logo">PUBG <span>TACTICS</span></h1>
 
-      <nav>
+      <nav aria-label="القائمة الرئيسية">
         <a href="#" class="active">⌂ الرئيسية</a>
-        <a href="#">⌕ استكشاف</a>
-        <a href="#">♧ الإشعارات</a>
-        <a href="#">✉ الرسائل</a>
-        <a href="#">♙ الملف الشخصي</a>
-        <a href="#">🎯 أكواد الحساسية</a>
-        <a href="#">♛ البطولات</a>
-        <a href="#">⚙ الإعدادات</a>
+        <a href="#explore">⌕ استكشاف</a>
+        <a href="#notifications">♧ الإشعارات</a>
+        <a href="#messages">✉ الرسائل</a>
+        <a href="#profile">♙ الملف الشخصي</a>
+        <a href="#sensitivity">🎯 أكواد الحساسية</a>
+        <a href="#tournaments">♛ البطولات</a>
+        <a href="#settings">⚙ الإعدادات</a>
       </nav>
 
-      <button class="post-button">+ نشر منشور</button>
+      <button
+        class="post-button"
+        type="button"
+        onclick="document.getElementById('post-content').focus()"
+      >
+        + نشر منشور
+      </button>
 
     </aside>
 
-    <!-- المحتوى الرئيسي -->
     <main class="feed">
 
       <header class="topbar">
@@ -43,7 +53,6 @@
         <span>GOLDEN EDITION</span>
       </header>
 
-      <!-- صندوق النشر -->
       <section class="composer">
 
         <h3>ماذا يحدث في ساحة المعركة؟</h3>
@@ -52,17 +61,25 @@
           id="post-content"
           maxlength="2000"
           placeholder="شارك أفكارك مع مجتمع PUBG TACTICS..."
+          aria-label="محتوى المنشور"
         ></textarea>
 
         <div class="composer-footer">
           <span>🎮 مجتمع اللاعبين</span>
-          <button id="publish-post">نشر</button>
+
+          <button id="publish-post" type="button">
+            نشر
+          </button>
         </div>
 
       </section>
 
-      <!-- المنشورات -->
-      <section class="posts" id="posts-container">
+      <section
+        class="posts"
+        id="posts-container"
+        aria-live="polite"
+        aria-label="المنشورات"
+      >
 
         <div class="empty-posts">
           <h3>PUBG TACTICS</h3>
@@ -73,7 +90,6 @@
 
     </main>
 
-    <!-- اللوحة الجانبية -->
     <aside class="right-panel">
 
       <div class="panel-card">
@@ -94,13 +110,14 @@
 
   </div>
 
-  <!-- مكتبة Supabase -->
+  <!-- Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <!-- ملفات المشروع -->
+  <!-- إعدادات المنصة -->
   <script src="config.js"></script>
   <script src="supabase.js"></script>
-  <script src="app.js"></script>
+
+  <!-- وظائف المنصة -->
   <script src="auth.js"></script>
   <script src="database.js"></script>
   <script src="posts.js"></script>
@@ -108,11 +125,13 @@
   <script src="likes.js"></script>
   <script src="cloudinary.js"></script>
 
-  <!-- تهيئة Supabase -->
+  <!-- التطبيق الرئيسي -->
+  <script src="app.js"></script>
+
+  <!-- تهيئة الاتصال -->
   <script>
     window.PUBG_SUPABASE.initialize();
   </script>
 
 </body>
 </html>
-

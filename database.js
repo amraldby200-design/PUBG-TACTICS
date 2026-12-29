@@ -1,164 +1,70 @@
-
-/* =================================
-   PUBG TACTICS - GOLDEN EDITION
-   Database Manager
-================================= */
-
-"use strict";
-
-window.PUBG_DATABASE = {
-
-  async getClient() {
-    if (!window.PUBG_SUPABASE) {
-      throw new Error("Supabase is not initialized.");
+window.DB = {
+  getClient() {
+    if (!window.supabaseClient) {
+      throw new Error('لم يتم تهيئة Supabase Client. تأكد من config.js و supabase.js');
     }
-
-    return window.PUBG_SUPABASE.getClient();
+    return window.supabaseClient;
   },
 
-  async getProfile(userId) {
-    if (!userId) {
-      throw new Error("User ID is required.");
-    }
+  async getCurrentProfile() {
+    const sb = this.getClient();
+    const { data: { user } } = await sb.auth.getUser();
+    if (!user) return null;
 
-    const supabase = await this.getClient();
-
-    const { data, error } = await supabase
-      .from("profiles")
-      .select("*")
-      .eq("id", userId)
-      .maybeSingle();
-
-    if (error) throw error;
-
-    return data;
-  },
-
-  async getMyProfile() {
-    const supabase = await this.getClient();
-
-    const {
-      data: { user },
-      error
-    } = await supabase.auth.getUser();
-
-    if (error) throw error;
-
-    if (!user) {
-      throw new Error("Please sign in first.");
-    }
-
-    return this.getProfile(user.id);
-  },
-
-  async updateProfile(updates) {
-    if (!updates || typeof updates !== "object" || Array.isArray(updates)) {
-      throw new Error("Invalid profile updates.");
-    }
-
-    const supabase = await this.getClient();
-
-    const {
-      data: { user },
-      error: userError
-    } = await supabase.auth.getUser();
-
-    if (userError) throw userError;
-
-    if (!user) {
-      throw new Error("Please sign in first.");
-    }
-
-    const allowedFields = [
-      "display_name",
-      "bio",
-      "avatar_url",
-      "cover_url"
-    ];
-
-    const safeUpdates = {};
-
-    for (const field of allowedFields) {
-      if (Object.prototype.hasOwnProperty.call(updates, field)) {
-        safeUpdates[field] = updates[field];
-      }
-    }
-
-    if (Object.keys(safeUpdates).length === 0) {
-      throw new Error("No valid profile changes provided.");
-    }
-
-    const { data, error } = await supabase
-      .from("profiles")
-      .update(safeUpdates)
-      .eq("id", user.id)
-      .select()
+    const { data, error } = await sb
+      .from('profiles')
+      .select('*')
+      .eq('id', user.id)
       .single();
 
-    if (error) throw error;
-
+    if (error) return null;
     return data;
   },
 
-  async getPosts(limit = 20) {
-    const supabase = await this.getClient();
-
-    const safeLimit = Math.min(
-      Math.max(Number(limit) || 20, 1),
-      50
-    );
-
-    const { data, error } = await supabase
-      .from("posts")
-      .select("*")
-      .order("created_at", { ascending: false })
-      .limit(safeLimit);
+  async fetchPosts(limit = 30) {
+    const sb = this.getClient();
+    const { data, error } = await sb
+      .from('posts')
+      .select(`
+        id,
+        content,
+        media_url,
+        media_type,
+        views_count,
+        created_at,
+        user_id,
+        profiles:user_id (username, display_name, avatar_url)
+      `)
+      .order('created_at', { ascending: false })
+      .limit(limit);
 
     if (error) throw error;
-
     return data || [];
   },
 
-  async createPost(content) {
-    if (typeof content !== "string") {
-      throw new Error("Invalid post content.");
-    }
+  async createPost({ content, mediaUrl = null, mediaType = null }) {
+    const sb = this.getClient();
+    const { data: { user } } = await sb.auth.getUser();
+    if (!user) throw new Error('يجب تسجيل الدخول أولاً.');
 
-    const cleanContent = content.trim();
-
-    if (!cleanContent) {
-      throw new Error("Post content cannot be empty.");
-    }
-
-    if (cleanContent.length > 2000) {
-      throw new Error("Post is too long.");
-    }
-
-    const supabase = await this.getClient();
-
-    const {
-      data: { user },
-      error: userError
-    } = await supabase.auth.getUser();
-
-    if (userError) throw userError;
-
-    if (!user) {
-      throw new Error("Please sign in first.");
-    }
-
-    const { data, error } = await supabase
-      .from("posts")
-      .insert({
+    const { data, error } = await sb
+      .from('posts')
+      .insert([{
         user_id: user.id,
-        content: cleanContent
-      })
+        content,
+        media_url: mediaUrl,
+        media_type: mediaType
+      }])
       .select()
       .single();
 
     if (error) throw error;
-
     return data;
-  }
+  },
 
+  async deletePost(postId) {
+    const sb = this.getClient();
+    const { error } = await sb.from('posts').delete().eq('id', postId);
+    if (error) throw error;
+  }
 };

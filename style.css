@@ -1,17 +1,21 @@
-/* =================================
+
+/* =========================================
    PUBG TACTICS - GOLDEN EDITION
-   Social Platform Design
-================================= */
+   Complete Responsive Design
+========================================= */
 
 :root {
   --bg: #080808;
   --surface: #111111;
-  --surface-light: #191919;
+  --surface-2: #191919;
+  --border: #292929;
   --gold: #d6ad55;
-  --gold-light: #f5d98a;
+  --gold-light: #f0cf83;
   --text: #f5f5f5;
   --muted: #999999;
-  --border: rgba(214,173,85,.22);
+  --danger: #e05252;
+  --radius: 16px;
+  --sidebar-width: 250px;
 }
 
 * {
@@ -20,15 +24,22 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--text);
-  font-family: Arial, sans-serif;
-  line-height: 1.7;
+  font-family: Arial, Tahoma, sans-serif;
+  direction: rtl;
+  line-height: 1.6;
 }
 
-button, textarea {
+button,
+textarea,
+input {
   font: inherit;
 }
 
@@ -36,79 +47,92 @@ button {
   cursor: pointer;
 }
 
-.app {
-  width: 100%;
-  max-width: 1450px;
-  min-height: 100vh;
-  margin: auto;
-  display: grid;
-  grid-template-columns: 260px minmax(0, 650px) 280px;
-  justify-content: center;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-/* Sidebar */
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.app {
+  width: min(1500px, 100%);
+  min-height: 100vh;
+  margin: auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 250px minmax(0, 650px) 280px;
+  justify-content: center;
+  gap: 24px;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
 
 .sidebar {
   position: sticky;
-  top: 0;
-  height: 100vh;
-  padding: 25px 18px;
+  top: 20px;
+  height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 20px 12px;
   border-left: 1px solid var(--border);
 }
 
 .logo {
-  color: var(--gold);
-  font-size: 23px;
-  text-align: center;
-  margin: 10px 0 35px;
+  font-size: 22px;
   font-weight: 900;
+  color: var(--text);
+  white-space: nowrap;
 }
 
 .logo span {
-  color: white;
+  color: var(--gold);
 }
 
 .sidebar nav {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
 }
 
 .sidebar nav a {
-  color: var(--text);
-  text-decoration: none;
-  padding: 12px 15px;
+  display: block;
+  padding: 12px 14px;
   border-radius: 12px;
-  font-size: 16px;
-  transition: .2s;
+  color: var(--muted);
+  font-size: 15px;
+  transition: 0.2s ease;
 }
 
 .sidebar nav a:hover,
 .sidebar nav a.active {
+  background: rgba(214, 173, 85, 0.12);
   color: var(--gold-light);
-  background: rgba(214,173,85,.12);
 }
 
-.post-button,
-.composer-footer button {
+.post-button {
   width: 100%;
-  background: linear-gradient(135deg,var(--gold-light),var(--gold));
-  color: #111;
+  padding: 13px 18px;
   border: none;
   border-radius: 30px;
-  padding: 12px;
+  background: var(--gold);
+  color: #111;
   font-weight: bold;
-  margin-top: 25px;
-  transition: .2s;
+  transition: 0.2s ease;
 }
 
-.post-button:hover,
-.composer-footer button:hover {
-  filter: brightness(1.12);
+.post-button:hover {
+  background: var(--gold-light);
   transform: translateY(-2px);
 }
 
-/* Main feed */
+/* =========================================
+   MAIN FEED
+========================================= */
 
 .feed {
   min-width: 0;
@@ -117,188 +141,190 @@ button {
 }
 
 .topbar {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background: rgba(8,8,8,.94);
-  backdrop-filter: blur(12px);
-  padding: 17px 22px;
-  border-bottom: 1px solid var(--border);
+  min-height: 65px;
+  padding: 15px 20px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: rgba(8, 8, 8, 0.95);
 }
 
 .topbar h2 {
-  color: var(--gold-light);
   font-size: 20px;
 }
 
 .topbar span {
   color: var(--gold);
   font-size: 11px;
+  font-weight: bold;
   letter-spacing: 1px;
 }
 
-/* Composer */
+/* =========================================
+   POST COMPOSER
+========================================= */
 
 .composer {
-  padding: 22px;
+  padding: 22px 20px;
   border-bottom: 1px solid var(--border);
-  background: var(--surface);
 }
 
 .composer h3 {
-  font-size: 16px;
-  color: var(--gold-light);
   margin-bottom: 15px;
+  font-size: 17px;
 }
 
 .composer textarea {
   width: 100%;
-  min-height: 100px;
+  min-height: 115px;
   resize: vertical;
+  padding: 14px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: var(--bg);
-  color: white;
-  padding: 14px;
   outline: none;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+  transition: border 0.2s ease;
 }
 
 .composer textarea:focus {
   border-color: var(--gold);
 }
 
+.composer textarea::placeholder {
+  color: #777;
+}
+
 .composer-footer {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  margin-top: 12px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 15px;
 }
 
 .composer-footer span {
-  color: var(--gold);
+  color: var(--muted);
   font-size: 13px;
 }
 
 .composer-footer button {
-  width: auto;
-  min-width: 100px;
-  margin: 0;
-  padding: 9px 22px;
+  min-width: 85px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 25px;
+  background: var(--gold);
+  color: #111;
+  font-weight: bold;
+  transition: 0.2s ease;
 }
 
-/* Posts */
+.composer-footer button:hover {
+  background: var(--gold-light);
+  transform: translateY(-1px);
+}
+
+.composer-footer button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   POSTS
+========================================= */
+
+.posts {
+  min-height: 250px;
+}
 
 .post {
-  padding: 22px;
+  padding: 20px;
   border-bottom: 1px solid var(--border);
-  transition: background .2s;
+  transition: background 0.2s ease;
 }
 
 .post:hover {
-  background: rgba(255,255,255,.015);
+  background: rgba(255, 255, 255, 0.015);
 }
 
-.post-user {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 15px;
-}
-
-.avatar {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg,var(--gold-light),#72501b);
-  color: #111;
-  font-weight: 900;
-}
-
-.post-user strong {
+.post strong {
   display: block;
+  margin-bottom: 10px;
   color: var(--gold-light);
 }
 
-.post-user small {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.post > p {
-  text-align: right;
+.post p {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
   color: var(--text);
-  font-size: 15px;
-  margin: 12px 0 20px;
 }
 
 .post-actions {
   display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  gap: 15px;
+  margin-top: 15px;
 }
 
 .post-actions button {
+  padding: 6px 10px;
   border: none;
+  border-radius: 8px;
   background: transparent;
   color: var(--muted);
-  padding: 7px;
-  transition: .2s;
+  transition: 0.2s ease;
 }
 
 .post-actions button:hover {
+  background: rgba(214, 173, 85, 0.1);
   color: var(--gold);
 }
 
 .empty-posts {
-  padding: 35px 20px;
+  padding: 45px 20px;
   text-align: center;
+  color: var(--muted);
 }
 
 .empty-posts h3 {
-  color: var(--gold);
   margin-bottom: 8px;
+  color: var(--gold);
 }
 
-.empty-posts p {
+/* =========================================
+   RIGHT PANEL
+========================================= */
+
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.panel-card {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.panel-card h3 {
+  margin-bottom: 13px;
+  color: var(--gold);
+  font-size: 16px;
+}
+
+.panel-card p {
+  margin-bottom: 9px;
   color: var(--muted);
   font-size: 14px;
 }
 
-/* Right panel */
-
-.right-panel {
-  padding: 20px 15px;
-}
-
-.panel-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  padding: 18px;
-  margin-bottom: 18px;
-}
-
-.panel-card h3 {
-  color: var(--gold);
-  font-size: 16px;
-  margin-bottom: 12px;
-}
-
-.panel-card p {
-  color: var(--muted);
-  font-size: 13px;
-  text-align: right;
-  margin: 8px 0;
-}
-
-/* Scrollbar */
+/* =========================================
+   SCROLLBAR
+========================================= */
 
 ::-webkit-scrollbar {
   width: 7px;
@@ -309,15 +335,22 @@ button {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #80652f;
+  background: #444;
   border-radius: 10px;
 }
 
-/* Tablet */
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
 
-@media (max-width: 1050px) {
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
   .app {
-    grid-template-columns: 220px minmax(0,650px);
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 15px;
   }
 
   .right-panel {
@@ -325,32 +358,103 @@ button {
   }
 }
 
-/* Mobile */
+/* =========================================
+   MOBILE
+========================================= */
 
-@media (max-width: 650px) {
+@media (max-width: 700px) {
   .app {
     display: block;
+    padding: 0;
   }
 
   .sidebar {
-    display: none;
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 15px;
+    border-left: none;
+    border-bottom: 1px solid var(--border);
+    gap: 15px;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+
+  .sidebar nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+
+  .post-button {
+    max-width: 180px;
   }
 
   .feed {
     border: none;
-    width: 100%;
   }
 
   .topbar {
-    padding: 13px 16px;
+    padding: 14px;
   }
 
-  .composer,
+  .composer {
+    padding: 18px 14px;
+  }
+
   .post {
-    padding: 17px;
+    padding: 17px 14px;
   }
 
-  .post-actions {
-    font-size: 12px;
+  .right-panel {
+    display: none;
   }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .logo {
+    font-size: 19px;
+  }
+
+  .topbar h2 {
+    font-size: 17px;
+  }
+
+  .topbar span {
+    font-size: 9px;
+  }
+
+  .composer h3 {
+    font-size: 15px;
+  }
+
+  .composer textarea {
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+button:focus-visible,
+a:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--gold);
+  color: #111;
 }

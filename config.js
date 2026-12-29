@@ -1,18 +1,37 @@
 
-// PUBG TACTICS - Public Configuration
+/* =================================
+   PUBG TACTICS - GOLDEN EDITION
+   Application Configuration
+================================= */
+
+"use strict";
 
 window.PUBG_CONFIG = {
-  appName: "PUBG TACTICS",
+  name: "PUBG TACTICS",
+  edition: "GOLDEN EDITION",
   version: "1.0.0",
-  defaultLanguage: "ar",
-  supportedLanguages: ["ar", "en"],
 
-  supabase: {
-    url: "YOUR_SUPABASE_PROJECT_URL",
-    publishableKey: "YOUR_SUPABASE_PUBLISHABLE_KEY"
+  language: {
+    default: "ar",
+    supported: ["ar", "en"]
   },
 
-  cloudinary: {
-    uploadFolder: "PUBG_TACTICS"
+  design: {
+    theme: "dark",
+    primaryColor: "#d6ad55",
+    backgroundColor: "#080808"
+  },
+
+  database: {
+    provider: "supabase"
+  },
+
+  storage: {
+    provider: "cloudinary"
+  },
+
+  posts: {
+    maxLength: 2000,
+    defaultLimit: 20
   }
 };
